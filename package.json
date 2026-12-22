@@ -1,0 +1,11 @@
+{
+  "name": "@oqlos/dsllm-browser",
+  "version": "0.8.0-dev",
+  "type": "module",
+  "private": true,
+  "exports": {
+    "./model-router": "./src/model-router.mjs",
+    "./model-cache": "./src/model-cache.mjs"
+  },
+  "dependencies": {}
+}

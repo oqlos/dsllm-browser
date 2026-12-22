@@ -1,0 +1,24 @@
+{
+  "schema": "wellmanifest.scope/project-tree/v1",
+  "domains": [
+    {
+      "domain": "github.com",
+      "orgs": [
+        {
+          "org": "oqlos",
+          "projects": [
+            {
+              "domain": "github.com",
+              "org": "oqlos",
+              "project": "dsllm-browser",
+              "display_name": "Candidate browser AI runtime adapter",
+              "scope": "scope://github.com/oqlos/dsllm-browser",
+              "path": "github.com/oqlos/dsllm-browser",
+              "services": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
