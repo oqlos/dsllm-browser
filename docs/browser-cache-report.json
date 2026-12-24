@@ -1,0 +1,81 @@
+{
+  "schema": "oqlos.dsllm-browser.cache-report/v1",
+  "requiredEnvironments": 2,
+  "measuredEnvironments": 2,
+  "status": "COMPLETE",
+  "environments": [
+    {
+      "environment": "google-chrome-desktop-linux",
+      "status": "MEASURED",
+      "hits": 13,
+      "misses": 2,
+      "memoryBytes": 49152,
+      "evictedCount": 1,
+      "details": {
+        "browserBinary": "/usr/bin/google-chrome",
+        "browserVersion": "Google Chrome 157.0.8103.78",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+        "mode": "headless-persistent-context",
+        "payloadBytesPerModel": 4096,
+        "maxEntries": 12,
+        "coldMissError": "NotFoundError",
+        "postEvictionMissError": "NotFoundError",
+        "limitRejected": true,
+        "limitErrorMessage": "Limit cache modeli; usuń nieużywany model",
+        "tamperRejected": true,
+        "persistedAcrossReload": true,
+        "countAfterDelete": 11,
+        "countAfterRefill": 12,
+        "countAfterCleanup": 0,
+        "storageEstimate": {
+          "usage": 58922,
+          "quota": 10737477162
+        }
+      }
+    },
+    {
+      "environment": "chromium-snap-desktop-linux",
+      "status": "MEASURED",
+      "hits": 13,
+      "misses": 2,
+      "memoryBytes": 49152,
+      "evictedCount": 1,
+      "details": {
+        "browserBinary": "/snap/bin/chromium",
+        "browserVersion": "Chromium 159.0.8154.58 snap",
+        "userAgent": "Mozilla/5.0 (X11; Ubuntu; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "mode": "headless-persistent-context",
+        "payloadBytesPerModel": 4096,
+        "maxEntries": 12,
+        "coldMissError": "NotFoundError",
+        "postEvictionMissError": "NotFoundError",
+        "limitRejected": true,
+        "limitErrorMessage": "Limit cache modeli; usuń nieużywany model",
+        "tamperRejected": true,
+        "persistedAcrossReload": true,
+        "countAfterDelete": 11,
+        "countAfterRefill": 12,
+        "countAfterCleanup": 0,
+        "storageEstimate": {
+          "usage": 58922,
+          "quota": 10737477162
+        }
+      }
+    }
+  ],
+  "measuredAt": "2026-12-24T11:26:33.269400+00:00",
+  "platform": "Linux-6.17.0-41-generic-x86_64-with-glibc2.42",
+  "scopeNote": "Measured on two distinct desktop Chromium-family browser binaries on Linux using isolated persistent OPFS contexts and synthetic 4 KiB GGUF-header fixtures. Mobile WebKit/Safari, Firefox, and real multi-hundred-MB wllama weights remain NOT_RUN.",
+  "unmeasuredEnvironments": [
+    {
+      "environment": "firefox-desktop-linux",
+      "status": "NOT_RUN",
+      "reason": "Playwright Firefox runtime not provisioned"
+    },
+    {
+      "environment": "webkit-mobile",
+      "status": "NOT_RUN",
+      "reason": "No physical mobile WebKit device/runtime"
+    }
+  ]
+}
