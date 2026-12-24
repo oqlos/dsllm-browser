@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import {
   buildBrowserCacheReport,
@@ -78,4 +79,35 @@ test('unmeasured physical browser cache environments report NOT_RUN honestly', (
   assert.equal(report.measuredEnvironments, 0);
   assert.equal(report.environments[0].status, 'NOT_RUN');
   assert.equal(report.environments[0].hits, null);
+});
+
+test('recorded two-browser OPFS measurement satisfies DB-02 cache report contract', () => {
+  const reportUrl = new URL('../docs/browser-cache-report.json', import.meta.url);
+  const recorded = JSON.parse(readFileSync(reportUrl, 'utf8'));
+  const rebuilt = buildBrowserCacheReport(
+    recorded.environments.map((env) => ({
+      environment: env.environment,
+      measured: env.status === 'MEASURED',
+      hits: env.hits,
+      misses: env.misses,
+      memoryBytes: env.memoryBytes,
+      evictedCount: env.evictedCount,
+    })),
+  );
+  assert.equal(recorded.schema, 'oqlos.dsllm-browser.cache-report/v1');
+  assert.equal(recorded.status, 'COMPLETE');
+  assert.equal(recorded.measuredEnvironments, 2);
+  assert.deepEqual(rebuilt.environments, recorded.environments.map(({details: _details, ...row}) => row));
+  for (const env of recorded.environments) {
+    assert.equal(env.status, 'MEASURED');
+    assert.ok(env.hits > 0);
+    assert.ok(env.misses > 0);
+    assert.ok(env.memoryBytes > 0);
+    assert.ok(env.evictedCount > 0);
+    assert.equal(env.details.limitRejected, true);
+    assert.equal(env.details.tamperRejected, true);
+    assert.equal(env.details.persistedAcrossReload, true);
+    assert.equal(env.details.countAfterCleanup, 0);
+  }
+  assert.ok(recorded.unmeasuredEnvironments.every((item) => item.status === 'NOT_RUN'));
 });
